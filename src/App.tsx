@@ -6,15 +6,15 @@ import {
   ExternalLink,
   FolderGit2,
   Github,
-  Globe,
   GraduationCap,
+  Languages,
   Linkedin,
   Mail,
   MapPin,
   Moon,
   Phone,
-  Sparkles,
   Sun,
+  Terminal,
 } from 'lucide-react';
 import {
   EXPERIENCES,
@@ -25,85 +25,56 @@ import {
   type ProjectCategory,
 } from './data/portfolioData';
 
-const UI_TEXT = {
-  vi: {
-    nav: {
-      about: 'Giới thiệu',
-      experience: 'Kinh nghiệm',
-      projects: 'Dự án',
-      skills: 'Kỹ năng',
-      contact: 'Liên hệ',
-    },
-    badge: 'Sẵn sàng cho các dự án Full-stack & Chuyển đổi số',
-    viewProjects: 'Xem dự án',
-    downloadCv: 'Tải CV (PDF)',
-    experienceTitle: 'Kinh nghiệm làm việc',
-    projectsTitle: 'Dự án tiêu biểu',
-    filters: {
-      all: 'Tất cả',
-      web: 'Web & Next.js',
-      freelance: 'Freelance & AppSheet',
-      dotnet: '.NET, 3D & AI',
-    },
-    skillsTitle: 'Kỹ năng kỹ thuật',
-    educationTitle: 'Học vấn',
-    contactTitle: 'Thông tin liên hệ',
-    footer: 'Được xây dựng bằng React & TypeScript • Dữ liệu đồng bộ từ CV của Nguyễn Hải Duy',
-  },
-  en: {
-    nav: {
-      about: 'About',
-      experience: 'Experience',
-      projects: 'Projects',
-      skills: 'Skills',
-      contact: 'Contact',
-    },
-    badge: 'Open to Full-stack & Digital Transformation roles',
-    viewProjects: 'View Projects',
-    downloadCv: 'Download CV (PDF)',
-    experienceTitle: 'Work Experience',
-    projectsTitle: 'Featured Projects',
-    filters: {
-      all: 'All',
-      web: 'Web & Next.js',
-      freelance: 'Freelance & AppSheet',
-      dotnet: '.NET, 3D & AI',
-    },
-    skillsTitle: 'Technical Skills',
-    educationTitle: 'Education',
-    contactTitle: 'Contact',
-    footer: 'Built with React & TypeScript • Synced from Nguyễn Hải Duy’s CV',
-  },
-} as const;
-
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [lang, setLang] = useState<Lang>('vi');
-  const [filter, setFilter] = useState<ProjectCategory>('all');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+  const [category, setCategory] = useState<ProjectCategory>('all');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  const t = UI_TEXT[lang];
   const filteredProjects =
-    filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+    category === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === category);
+
+  const t = {
+    navExp: lang === 'vi' ? 'Kinh nghiệm' : 'Experience',
+    navProj: lang === 'vi' ? 'Dự án' : 'Projects',
+    navSkills: lang === 'vi' ? 'Kỹ năng' : 'Skills',
+    navContact: lang === 'vi' ? 'Liên hệ' : 'Contact',
+    badge:
+      lang === 'vi'
+        ? 'Sẵn sàng cho các cơ hội Full-stack & .NET'
+        : 'Open to Full-stack & .NET Opportunities',
+    viewProjects: lang === 'vi' ? 'Xem dự án' : 'View Projects',
+    downloadCv: lang === 'vi' ? 'Tải CV (PDF)' : 'Download CV',
+    expTitle: lang === 'vi' ? 'Kinh nghiệm làm việc' : 'Work Experience',
+    projTitle: lang === 'vi' ? 'Dự án tiêu biểu' : 'Featured Projects',
+    skillsTitle: lang === 'vi' ? 'Kỹ năng kỹ thuật' : 'Technical Skills',
+    eduTitle: lang === 'vi' ? 'Học vấn' : 'Education',
+    contactTitle: lang === 'vi' ? 'Liên hệ' : 'Contact',
+    filters: [
+      { id: 'all' as const, label: lang === 'vi' ? 'Tất cả' : 'All' },
+      { id: 'web' as const, label: lang === 'vi' ? 'Web & Migration' : 'Web & Migration' },
+      { id: 'freelance' as const, label: lang === 'vi' ? 'Freelance & AppSheet' : 'Freelance & AppSheet' },
+      { id: 'desktop_ai' as const, label: lang === 'vi' ? '.NET, 3D & AI' : '.NET, 3D & AI' },
+    ],
+  };
 
   return (
     <>
       <header className="navbar">
         <div className="container nav-inner">
-          <a href="#top" className="brand">
+          <a href="#" className="brand">
             <span className="brand-dot" />
             <span>duyhai.dev</span>
           </a>
 
           <nav className="nav-links">
-            <a href="#top">{t.nav.about}</a>
-            <a href="#experience">{t.nav.experience}</a>
-            <a href="#projects">{t.nav.projects}</a>
-            <a href="#skills">{t.nav.skills}</a>
-            <a href="#contact">{t.nav.contact}</a>
+            <a href="#experience">{t.navExp}</a>
+            <a href="#projects">{t.navProj}</a>
+            <a href="#skills">{t.navSkills}</a>
+            <a href="#contact">{t.navContact}</a>
           </nav>
 
           <div className="nav-actions">
@@ -113,7 +84,7 @@ export default function App() {
               onClick={() => setLang((prev) => (prev === 'vi' ? 'en' : 'vi'))}
               aria-label="Toggle language"
             >
-              <Globe size={15} />
+              <Languages size={15} />
               <span>{lang.toUpperCase()}</span>
             </button>
             <button
@@ -129,10 +100,9 @@ export default function App() {
       </header>
 
       <main className="container">
-        {/* Hero */}
-        <section id="top" className="hero">
-          <div className="badge">
-            <Sparkles size={14} />
+        <section className="hero">
+          <div className="badge mono">
+            <Terminal size={14} />
             <span>{t.badge}</span>
           </div>
           <h1>{PROFILE.name}</h1>
@@ -141,45 +111,29 @@ export default function App() {
 
           <div className="hero-actions">
             <a href="#projects" className="btn-primary">
-              <FolderGit2 size={17} />
+              <FolderGit2 size={16} />
               <span>{t.viewProjects}</span>
             </a>
-            <a
-              href="/Nguyen-Hai-Duy_CV.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-secondary"
-            >
-              <Download size={17} />
+            <a href={PROFILE.cvFile} target="_blank" rel="noreferrer" className="btn-secondary">
+              <Download size={16} />
               <span>{t.downloadCv}</span>
             </a>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-secondary"
-            >
-              <Github size={17} />
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn-secondary">
+              <Github size={16} />
               <span>GitHub</span>
             </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-secondary"
-            >
-              <Linkedin size={17} />
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn-secondary">
+              <Linkedin size={16} />
               <span>LinkedIn</span>
             </a>
           </div>
         </section>
 
-        {/* Experience */}
         <section id="experience" className="section">
           <div className="section-header">
             <h2 className="section-title">
               <Briefcase size={22} />
-              <span>{t.experienceTitle}</span>
+              <span>{t.expTitle}</span>
             </h2>
           </div>
 
@@ -191,8 +145,8 @@ export default function App() {
                     <h3 className="exp-company">{exp.company}</h3>
                     <div className="exp-role">{exp.role}</div>
                   </div>
-                  <span className={`period-pill ${exp.isCurrent ? 'active' : ''}`}>
-                    {exp.period}
+                  <span className={`period-pill mono ${exp.isCurrent ? 'active' : ''}`}>
+                    {exp.period[lang]}
                   </span>
                 </div>
 
@@ -214,61 +168,63 @@ export default function App() {
           </div>
         </section>
 
-        {/* Projects */}
         <section id="projects" className="section">
           <div className="section-header">
             <h2 className="section-title">
               <FolderGit2 size={22} />
-              <span>{t.projectsTitle}</span>
+              <span>{t.projTitle}</span>
             </h2>
 
             <div className="filter-tabs">
-              {(['all', 'web', 'freelance', 'dotnet'] as ProjectCategory[]).map((cat) => (
+              {t.filters.map((f) => (
                 <button
-                  key={cat}
+                  key={f.id}
                   type="button"
-                  className={`filter-tab ${filter === cat ? 'active' : ''}`}
-                  onClick={() => setFilter(cat)}
+                  className={`filter-tab ${category === f.id ? 'active' : ''}`}
+                  onClick={() => setCategory(f.id)}
                 >
-                  {t.filters[cat]}
+                  {f.label}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="projects-grid">
-            {filteredProjects.map((project) => (
-              <article key={project.id} className="card project-card">
+            {filteredProjects.map((proj) => (
+              <article key={proj.id} className="card project-card">
                 <div>
-                  <div className="project-sub">{project.subtitle[lang]}</div>
-                  <h3 className="project-title">{project.title[lang]}</h3>
-                  <p className="project-desc">{project.description[lang]}</p>
+                  <div className="project-sub mono">
+                    {proj.categoryLabel[lang]} · {proj.period}
+                  </div>
+                  <h3 className="project-title">{proj.title[lang]}</h3>
+                  <p className="project-desc">{proj.description[lang]}</p>
+                </div>
+
+                <div>
                   <div className="tags">
-                    {project.stack.map((tech) => (
+                    {proj.tech.map((tech) => (
                       <span key={tech} className="tag mono">
                         {tech}
                       </span>
                     ))}
                   </div>
+                  {proj.link && (
+                    <a
+                      href={proj.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-link"
+                    >
+                      <span>{proj.linkLabel?.[lang] ?? 'Live'}</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
                 </div>
-
-                {project.url && project.urlLabel && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-link"
-                  >
-                    <span>{project.urlLabel[lang]}</span>
-                    <ExternalLink size={14} />
-                  </a>
-                )}
               </article>
             ))}
           </div>
         </section>
 
-        {/* Skills */}
         <section id="skills" className="section">
           <div className="section-header">
             <h2 className="section-title">
@@ -282,9 +238,9 @@ export default function App() {
               <div key={group.title.en} className="card">
                 <h3 className="skill-group-title">{group.title[lang]}</h3>
                 <div className="tags">
-                  {group.items.map((item) => (
-                    <span key={item} className="tag mono">
-                      {item}
+                  {group.items.map((skill) => (
+                    <span key={skill} className="tag mono">
+                      {skill}
                     </span>
                   ))}
                 </div>
@@ -293,28 +249,27 @@ export default function App() {
           </div>
         </section>
 
-        {/* Education & Contact */}
         <section id="contact" className="section">
           <div className="two-col">
             <div className="card">
-              <h2 className="section-title" style={{ marginBottom: 14 }}>
-                <GraduationCap size={21} />
-                <span>{t.educationTitle}</span>
+              <h2 className="section-title" style={{ marginBottom: 16 }}>
+                <GraduationCap size={22} />
+                <span>{t.eduTitle}</span>
               </h2>
-              <h3 className="exp-company" style={{ fontSize: '1.02rem' }}>
+              <p style={{ fontWeight: 700, margin: '0 0 4px' }}>
                 {PROFILE.education.school[lang]}
-              </h3>
-              <p className="exp-role" style={{ marginBottom: 6 }}>
+              </p>
+              <p className="mono" style={{ color: 'var(--accent)', fontSize: '0.86rem', margin: '0 0 8px' }}>
                 {PROFILE.education.period}
               </p>
-              <p className="project-desc" style={{ marginBottom: 0 }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: 0 }}>
                 {PROFILE.education.major[lang]}
               </p>
             </div>
 
             <div className="card">
-              <h2 className="section-title" style={{ marginBottom: 14 }}>
-                <Mail size={21} />
+              <h2 className="section-title" style={{ marginBottom: 16 }}>
+                <Mail size={22} />
                 <span>{t.contactTitle}</span>
               </h2>
               <div className="contact-list">
@@ -327,15 +282,15 @@ export default function App() {
                   <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
                 </div>
                 <div className="contact-row">
-                  <Linkedin size={16} />
-                  <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
-                    {PROFILE.linkedinLabel}
+                  <Github size={16} />
+                  <a href={PROFILE.github} target="_blank" rel="noreferrer">
+                    github.com/duyhai020703
                   </a>
                 </div>
                 <div className="contact-row">
-                  <Github size={16} />
-                  <a href={PROFILE.github} target="_blank" rel="noreferrer">
-                    {PROFILE.githubLabel}
+                  <Linkedin size={16} />
+                  <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+                    linkedin.com/in/duyhai0703/
                   </a>
                 </div>
                 <div className="contact-row">
@@ -349,7 +304,9 @@ export default function App() {
       </main>
 
       <footer>
-        <div className="container">{t.footer}</div>
+        <div className="container">
+          © {new Date().getFullYear()} {PROFILE.name}. Built with React &amp; TypeScript.
+        </div>
       </footer>
     </>
   );
