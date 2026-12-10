@@ -105,6 +105,23 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'vietexport-crm',
+    category: 'web',
+    categoryLabel: { vi: 'Full-stack Web', en: 'Full-stack Web' },
+    title: {
+      vi: 'VietExport CRM — Hệ thống Quản lý Xuất khẩu B2B',
+      en: 'VietExport CRM — B2B Export Management System',
+    },
+    period: '2026',
+    description: {
+      vi: 'Xây dựng hệ thống CRM & quản lý đơn hàng xuất khẩu full-stack với Next.js, TypeScript, Prisma và PostgreSQL: Kanban pipeline kéo-thả, báo giá (Incoterm) & phê duyệt, đơn hàng container, import sản phẩm Excel, dashboard thống kê Recharts, phân quyền RBAC và tour hướng dẫn Driver.js.',
+      en: 'Built a full-stack B2B export CRM & order management system with Next.js, TypeScript, Prisma, and PostgreSQL: drag-and-drop Kanban pipeline, Incoterm quotations & approvals, container order tracking, Excel product import, Recharts analytics dashboard, RBAC, and Driver.js onboarding tour.',
+    },
+    tech: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'Recharts'],
+    link: 'https://github.com/duyhai020703/vietexport-crm',
+    linkLabel: { vi: 'Xem GitHub', en: 'GitHub Repo' },
+  },
+  {
     id: 'enterprise-migration',
     category: 'web',
     categoryLabel: { vi: 'Web & Migration', en: 'Web & Migration' },
