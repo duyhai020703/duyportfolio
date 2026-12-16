@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
+  ChevronDown,
   Code2,
   Download,
   ExternalLink,
@@ -29,10 +30,30 @@ export default function App() {
   const [lang, setLang] = useState<Lang>('vi');
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [category, setCategory] = useState<ProjectCategory>('all');
+  const [cvMenuOpen, setCvMenuOpen] = useState(false);
+  const cvDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (!cvMenuOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (cvDropdownRef.current && !cvDropdownRef.current.contains(e.target as Node)) {
+        setCvMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCvMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [cvMenuOpen]);
 
   const filteredProjects =
     category === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === category);
@@ -48,6 +69,8 @@ export default function App() {
         : 'Open to Full-stack & .NET Opportunities',
     viewProjects: lang === 'vi' ? 'Xem dự án' : 'View Projects',
     downloadCv: lang === 'vi' ? 'Tải CV (PDF)' : 'Download CV',
+    cvVi: lang === 'vi' ? 'CV Tiếng Việt (PDF)' : 'Vietnamese CV (PDF)',
+    cvEn: lang === 'vi' ? 'CV Tiếng Anh (PDF)' : 'English CV (PDF)',
     expTitle: lang === 'vi' ? 'Kinh nghiệm làm việc' : 'Work Experience',
     projTitle: lang === 'vi' ? 'Dự án tiêu biểu' : 'Featured Projects',
     skillsTitle: lang === 'vi' ? 'Kỹ năng kỹ thuật' : 'Technical Skills',
@@ -114,10 +137,45 @@ export default function App() {
               <FolderGit2 size={16} />
               <span>{t.viewProjects}</span>
             </a>
-            <a href={PROFILE.cvFile} target="_blank" rel="noreferrer" className="btn-secondary">
-              <Download size={16} />
-              <span>{t.downloadCv}</span>
-            </a>
+            <div className="cv-dropdown" ref={cvDropdownRef}>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setCvMenuOpen((prev) => !prev)}
+                aria-expanded={cvMenuOpen}
+                aria-haspopup="menu"
+              >
+                <Download size={16} />
+                <span>{t.downloadCv}</span>
+                <ChevronDown size={14} className={cvMenuOpen ? 'chevron-open' : ''} />
+              </button>
+              {cvMenuOpen && (
+                <div className="cv-menu" role="menu">
+                  <a
+                    href={PROFILE.cvFile}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cv-menu-item"
+                    role="menuitem"
+                    onClick={() => setCvMenuOpen(false)}
+                  >
+                    <Download size={14} />
+                    <span>{t.cvVi}</span>
+                  </a>
+                  <a
+                    href={PROFILE.cvFileEn}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cv-menu-item"
+                    role="menuitem"
+                    onClick={() => setCvMenuOpen(false)}
+                  >
+                    <Download size={14} />
+                    <span>{t.cvEn}</span>
+                  </a>
+                </div>
+              )}
+            </div>
             <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn-secondary">
               <Github size={16} />
               <span>GitHub</span>

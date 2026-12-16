@@ -36,14 +36,15 @@ export const PROFILE = {
   name: 'Nguyễn Hải Duy',
   role: 'Full-stack & .NET Developer',
   location: {
-    vi: 'Phường Tân Ninh, TP Tây Ninh, tỉnh Tây Ninh',
-    en: 'Tan Ninh Ward, Tay Ninh City, Tay Ninh Province, Vietnam',
+    vi: 'Tây Ninh / TP.HCM, Việt Nam',
+    en: 'Tay Ninh / Ho Chi Minh City, Vietnam',
   },
   phone: '0941028637',
   email: 'duyhaitn0703@gmail.com',
   linkedin: 'https://www.linkedin.com/in/duyhai0703/',
   github: 'https://github.com/duyhai020703?tab=repositories',
   cvFile: '/Nguyen-Hai-Duy_CV.pdf',
+  cvFileEn: '/Nguyen-Hai-Duy_CV_EN.pdf',
   summary: {
     vi: 'Full-stack & .NET Developer có kinh nghiệm thực chiến trong việc hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet). Tập trung vào tính toàn vẹn dữ liệu, tự động hóa quy trình, bảo mật phân quyền và trải nghiệm người dùng.',
     en: 'Full-stack & .NET Developer with hands-on experience modernizing legacy enterprise systems (Vue.js/PHP → ReactJS/Next.js), migrating databases (MySQL → PostgreSQL), building RESTful APIs (Next.js, ASP.NET Core), developing Desktop/3D applications (.NET WinForms, Unity3D), and delivering Low-code solutions (Google AppSheet). Focused on data integrity, workflow automation, RBAC security, and polished UX.',
@@ -70,16 +71,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     stack: ['ReactJS', 'Next.js', 'TypeScript', 'PostgreSQL', 'MySQL', 'Docker', 'Git'],
     highlights: {
       vi: [
-        'Full-stack Migration: Tái kiến trúc các hệ thống legacy từ Vue.js + PHP sang Next.js + ReactJS (quản lý hồ sơ nhân sự nước ngoài, kiểm soát ra vào khu vực hạn chế, luồng phê duyệt/ký số, kiểm tra trạm ảnh).',
-        'Database Migration & Data Integrity: Thiết kế quy trình ETL chuyển đổi dữ liệu từ MySQL sang PostgreSQL; xử lý bất tương thích schema/kiểu dữ liệu (zero-date 0000-00-00) và đối chiếu chéo đảm bảo sai số bằng 0.',
-        'Authentication & Authorization: Tích hợp SSO/Portal qua SessionToken, hợp nhất luồng đăng nhập chuẩn & QR Login, cấu hình phân quyền RBAC trên DB và API middleware.',
-        'Workflow & UI Engineering: Tích hợp thông báo email (MsgCenter), xuất biểu mẫu/in ấn; chuẩn hóa giao diện với Light/Dark mode, i18n 3 ngôn ngữ, responsive layout và onboarding tour bằng Driver.js.',
+        'Tổng quan: Tham gia tái kiến trúc và phát triển chuỗi ứng dụng nội bộ doanh nghiệp từ hệ thống legacy (Vue.js + PHP) sang Next.js + ReactJS + TypeScript, kết hợp chuyển đổi CSDL từ MySQL sang PostgreSQL (ETL, xử lý zero-date 0000-00-00 và đối chiếu chéo đảm bảo sai số bằng 0).',
+        'Hệ thống Quản lý Trạm Ảnh & Yêu cầu Camera (PAB): Tái kiến trúc full-stack với 140+ module/component quản lý camera, khu vực, mục đích sử dụng, luồng phê duyệt nhiều cấp, cấu hình hệ thống và phân quyền RBAC.',
+        'Hệ thống Cổng Bảo vệ & Phiếu Ra Vào (Gate Pass / GGP): Xây dựng quy trình kiểm soát ra vào hàng hóa/nhân sự qua QR Code, hỗ trợ cơ chế Offline Sync cho trạm bảo vệ, import danh mục từ Excel và tích hợp luồng phê duyệt IFM.',
+        'Hệ thống Kiểm soát Khu vực Hạn chế (RAS): Tích hợp SSO/Portal qua SessionToken, hợp nhất đăng nhập chuẩn & QR Login, luồng phê duyệt đa cấp IFM và tự động hóa thông báo email qua MsgCenter.',
       ],
       en: [
-        'Full-stack Migration: Re-architected legacy Vue.js + PHP internal systems into Next.js + ReactJS (expat document management, restricted area access control, approval workflows, photo station inspection).',
-        'Database Migration & Data Integrity: Built ETL workflows migrating MySQL to PostgreSQL; resolved schema/type incompatibilities (e.g., zero-date 0000-00-00) and ran cross-check queries to guarantee zero data discrepancy.',
-        'Authentication & Authorization: Integrated SSO/Portal via SessionToken, unified standard & QR Login flows, and enforced RBAC across database tables and API middleware.',
-        'Workflow & UI Engineering: Integrated automated email notifications (MsgCenter) and printable forms; modernized UI/UX with Light/Dark mode, 3-language i18n, responsive layouts, and Driver.js onboarding tours.',
+        'Overview: Contributed to re-architecting internal enterprise systems from legacy (Vue.js + PHP) to Next.js + ReactJS + TypeScript, alongside MySQL → PostgreSQL database migration (ETL workflows, zero-date 0000-00-00 handling, and cross-check queries with zero discrepancy).',
+        'Photo & Camera Station Management System (PAB): Full-stack re-architecture covering camera/location/purpose management, multi-step approval workflows, system configuration, analytics dashboard, and RBAC.',
+        'Security Gate & Gate Pass System (GGP): Built goods/personnel gate control with QR Code verification, Offline Sync support for guard stations, Excel import templates, and IFM approval workflow integration.',
+        'Restricted Area Access System (RAS): Integrated SSO/Portal via SessionToken, unified standard & QR Login, multi-level IFM approval resolution, and automated email notifications via MsgCenter.',
       ],
     },
   },
@@ -131,8 +132,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     period: '2026',
     description: {
-      vi: 'Chuyển đổi chuỗi ứng dụng nội bộ từ Vue.js/PHP sang Next.js/ReactJS và migrate CSDL MySQL → PostgreSQL, tích hợp SSO SessionToken, QR Login, RBAC, Dark Mode và i18n 3 ngôn ngữ.',
-      en: 'Migrated internal enterprise apps from Vue.js/PHP to Next.js/ReactJS and MySQL → PostgreSQL with SSO SessionToken, QR Login, RBAC, Dark Mode, and 3-language i18n.',
+      vi: 'Tái kiến trúc chuỗi ứng dụng nội bộ (PAB trạm ảnh, Gate Pass cổng bảo vệ có Offline Sync, RAS khu vực hạn chế) từ Vue.js/PHP sang Next.js/ReactJS và migrate CSDL MySQL → PostgreSQL với SSO, QR Login, IFM & RBAC.',
+      en: 'Re-architected internal enterprise apps (PAB photo station, Gate Pass with Offline Sync, RAS restricted area) from Vue.js/PHP to Next.js/ReactJS and migrated MySQL → PostgreSQL with SSO, QR Login, IFM & RBAC.',
     },
     tech: ['Next.js', 'ReactJS', 'TypeScript', 'PostgreSQL', 'MySQL', 'Docker'],
   },
@@ -161,12 +162,10 @@ export const PROJECTS: ProjectItem[] = [
     },
     period: '2026',
     description: {
-      vi: 'Xây dựng landing page responsive, tối ưu hình ảnh menu và trải nghiệm hiển thị đa thiết bị cho thương hiệu F&B; triển khai production trên Vercel.',
-      en: 'Built a responsive F&B landing page with optimized menu imagery and cross-device UX, deployed to production on Vercel.',
+      vi: 'Xây dựng landing page responsive, tối ưu hình ảnh menu và trải nghiệm hiển thị đa thiết bị cho thương hiệu F&B.',
+      en: 'Built a responsive F&B landing page with optimized menu imagery and cross-device UX.',
     },
-    tech: ['React / Web', 'Responsive UI', 'Vercel'],
-    link: 'https://micaythviet.vercel.app/',
-    linkLabel: { vi: 'Xem Website', en: 'Live Demo' },
+    tech: ['React / Web', 'Responsive UI'],
   },
   {
     id: 'romnuong',
@@ -178,20 +177,18 @@ export const PROJECTS: ProjectItem[] = [
     },
     period: '2026',
     description: {
-      vi: 'Thiết kế giao diện hiện đại, tối ưu layout hiển thị món ăn và dịch vụ cho mô hình ẩm thực nướng; triển khai trên Vercel.',
-      en: 'Designed a modern F&B landing page with structured dish/service showcase and deployed on Vercel.',
+      vi: 'Thiết kế giao diện hiện đại, tối ưu layout hiển thị món ăn và dịch vụ cho mô hình ẩm thực nướng.',
+      en: 'Designed a modern F&B landing page with structured dish/service showcase.',
     },
-    tech: ['React / Web', 'UI/UX Design', 'Vercel'],
-    link: 'https://romnuong.vercel.app/',
-    linkLabel: { vi: 'Xem Website', en: 'Live Demo' },
+    tech: ['React / Web', 'UI/UX Design'],
   },
   {
     id: 'ecommerce-dotnet',
     category: 'web',
     categoryLabel: { vi: 'Full-stack .NET', en: 'Full-stack .NET' },
     title: {
-      vi: 'Full-stack E-commerce Platform (Tech Lead)',
-      en: 'Full-stack E-commerce Platform (Tech Lead)',
+      vi: 'Full-stack E-commerce Platform (Team Lead)',
+      en: 'Full-stack E-commerce Platform (Team Lead)',
     },
     period: '2021 - 2024',
     description: {
@@ -205,8 +202,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'desktop_ai',
     categoryLabel: { vi: 'AI / NLP', en: 'AI / NLP' },
     title: {
-      vi: 'Ứng dụng Web Tích hợp LLM Dịch thuật (Tech Lead)',
-      en: 'LLM Web App for Low-Resource Translation (Tech Lead)',
+      vi: 'Ứng dụng Web Tích hợp LLM Dịch thuật (Team Lead)',
+      en: 'LLM Web App for Low-Resource Translation (Team Lead)',
     },
     period: '2021 - 2024',
     description: {
@@ -239,22 +236,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: { vi: 'Front-end & UI', en: 'Front-end & UI' },
-    items: ['ReactJS', 'Next.js', 'Vue.js', 'Angular', 'HTML5', 'CSS3', 'Driver.js', 'i18n'],
+    items: ['ReactJS', 'Next.js', 'Vue.js', 'Angular', 'Tailwind CSS', 'HTML5', 'CSS3'],
   },
   {
     title: { vi: 'Back-end & API', en: 'Back-end & API' },
-    items: ['Next.js API Routes', 'ASP.NET Core Web API', 'Entity Framework Core', 'Flask', 'RESTful API', 'JWT / SessionToken / RBAC'],
+    items: ['Next.js API Routes', 'ASP.NET Core Web API', 'Entity Framework Core', 'Prisma', 'Flask', 'RESTful API', 'JWT / SessionToken / RBAC'],
   },
   {
     title: { vi: 'Cơ sở dữ liệu & Migration', en: 'Database & Migration' },
-    items: ['PostgreSQL', 'MySQL', 'SQL Server', 'NoSQL', 'Schema Design', 'SQL Optimization', 'MySQL → PostgreSQL ETL'],
+    items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Schema Design', 'SQL Optimization', 'MySQL → PostgreSQL ETL'],
   },
   {
     title: { vi: 'Desktop, 3D & AI/ML', en: 'Desktop, 3D & AI/ML' },
-    items: ['.NET WinForms', 'Unity3D', 'Blender', 'PyTorch', 'TensorFlow', 'Keras', 'Hugging Face', 'scikit-learn'],
+    items: ['.NET WinForms', 'Unity3D', 'Blender', 'TensorFlow', 'Keras'],
   },
   {
     title: { vi: 'Low-Code, DevOps & Tools', en: 'Low-Code, DevOps & Tools' },
-    items: ['Google AppSheet', 'Docker', 'Git', 'GitHub', 'VS Code', 'Visual Studio', 'CorelDraw API', 'TerraExplorer API'],
+    items: ['Docker', 'Git', 'GitHub', 'Google AppSheet', 'CorelDraw API', 'TerraExplorer API'],
   },
 ];
