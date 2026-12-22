@@ -46,7 +46,7 @@ export const PROFILE = {
   cvFile: '/Nguyen-Hai-Duy_CV.pdf',
   cvFileEn: '/Nguyen-Hai-Duy_CV_EN.pdf',
   summary: {
-    vi: 'Full-stack & .NET Developer có kinh nghiệm thực chiến trong việc hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet). Tập trung vào tính toàn vẹn dữ liệu, tự động hóa quy trình, bảo mật phân quyền và trải nghiệm người dùng.',
+    vi: 'Full-stack & .NET Developer có kinh nghiệm trong việc hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet). Tập trung vào tính toàn vẹn dữ liệu, tự động hóa quy trình, bảo mật phân quyền và trải nghiệm người dùng.',
     en: 'Full-stack & .NET Developer with hands-on experience modernizing legacy enterprise systems (Vue.js/PHP → ReactJS/Next.js), migrating databases (MySQL → PostgreSQL), building RESTful APIs (Next.js, ASP.NET Core), developing Desktop/3D applications (.NET WinForms, Unity3D), and delivering Low-code solutions (Google AppSheet). Focused on data integrity, workflow automation, RBAC security, and polished UX.',
   },
   education: {
