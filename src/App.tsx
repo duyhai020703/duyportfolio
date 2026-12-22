@@ -79,7 +79,7 @@ export default function App() {
     filters: [
       { id: 'all' as const, label: lang === 'vi' ? 'Tất cả' : 'All' },
       { id: 'web' as const, label: lang === 'vi' ? 'Web & Migration' : 'Web & Migration' },
-      { id: 'freelance' as const, label: lang === 'vi' ? 'Freelance & AppSheet' : 'Freelance & AppSheet' },
+      { id: 'freelance' as const, label: lang === 'vi' ? 'Freelance' : 'Freelance' },
       { id: 'desktop_ai' as const, label: lang === 'vi' ? '.NET, 3D & AI' : '.NET, 3D & AI' },
     ],
   };
