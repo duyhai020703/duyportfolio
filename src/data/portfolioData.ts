@@ -71,18 +71,18 @@ export const EXPERIENCES: ExperienceItem[] = [
     stack: ['ReactJS', 'Next.js', 'TypeScript', 'PostgreSQL', 'MySQL', 'Docker', 'Git'],
     highlights: {
       vi: [
-        'Tổng quan: Tham gia tái kiến trúc và phát triển chuỗi ứng dụng nội bộ doanh nghiệp từ hệ thống legacy (Vue.js + PHP) sang Next.js + ReactJS + TypeScript, kết hợp chuyển đổi CSDL từ MySQL sang PostgreSQL (ETL, xử lý zero-date 0000-00-00 và đối chiếu chéo đảm bảo sai số bằng 0).',
+        'Tổng quan: Tham gia tái kiến trúc và phát triển chuỗi ứng dụng nội bộ doanh nghiệp từ hệ thống legacy (Vue.js + PHP) sang Next.js + ReactJS + TypeScript, kết hợp chuyển đổi CSDL từ MySQL sang PostgreSQL.',
         'Hệ thống Quản lý Trạm Ảnh & Yêu cầu Camera (PAB): Tái kiến trúc full-stack với 140+ module/component quản lý camera, khu vực, mục đích sử dụng, luồng phê duyệt nhiều cấp, cấu hình hệ thống và phân quyền RBAC.',
-        'Hệ thống Cổng Bảo vệ & Phiếu Ra Vào (Gate Pass / GGP): Xây dựng quy trình kiểm soát ra vào hàng hóa/nhân sự qua QR Code, hỗ trợ cơ chế Offline Sync cho trạm bảo vệ, import danh mục từ Excel và tích hợp luồng phê duyệt IFM.',
+        'Hệ thống Cổng Bảo vệ & Phiếu Ra Vào (Gate Pass / GGP): Xây dựng quy trình kiểm soát ra vào hàng hóa/nhân sự qua QR Code, hỗ trợ cơ chế Offline Sync cho trạm bảo vệ và tích hợp luồng phê duyệt nhiều cấp.',
         'Hệ thống Camera Nhà máy Đa nền tảng (VG-CAMERA-fullStack): Tái kiến trúc từ monolithic PHP sang Kotlin Android (Jetpack Compose, CameraX, ML Kit FaceMesh), Python FastAPI Media Worker (Pillow, FFmpeg), PostgreSQL 16 (JSONB/PostgREST) và MinIO (S3).',
-        'Hệ thống Yêu cầu & Phê duyệt Tuyển dụng (vg-mpr-next-js): Xây dựng quy trình tuyển dụng đa cấp IFM (duyệt/từ chối/trả hồ sơ), đồng bộ định biên nhân sự, quản lý file đính kèm, xuất biểu mẫu in và tích hợp SSO SessionToken.',
+        'Hệ thống Yêu cầu & Phê duyệt Tuyển dụng (vg-mpr-next-js): Xây dựng quy trình tuyển dụng đa cấp (duyệt/từ chối/trả hồ sơ), đồng bộ định biên nhân sự, quản lý file đính kèm, xuất biểu mẫu in và tích hợp SSO SessionToken.',
       ],
       en: [
-        'Overview: Contributed to re-architecting internal enterprise systems from legacy (Vue.js + PHP) to Next.js + ReactJS + TypeScript, alongside MySQL → PostgreSQL database migration (ETL workflows, zero-date 0000-00-00 handling, and cross-check queries with zero discrepancy).',
+        'Overview: Contributed to re-architecting internal enterprise systems from legacy (Vue.js + PHP) to Next.js + ReactJS + TypeScript, alongside MySQL → PostgreSQL database migration.',
         'Photo & Camera Station Management System (PAB): Full-stack re-architecture covering camera/location/purpose management, multi-step approval workflows, system configuration, analytics dashboard, and RBAC.',
-        'Security Gate & Gate Pass System (GGP): Built goods/personnel gate control with QR Code verification, Offline Sync support for guard stations, Excel import templates, and IFM approval workflow integration.',
+        'Security Gate & Gate Pass System (GGP): Built goods/personnel gate control with QR Code verification, Offline Sync support for guard stations, and multi-tier approval workflow integration.',
         'Multi-Platform Factory Camera System (VG-CAMERA-fullStack): Re-architected legacy PHP monolith into Kotlin Android (Jetpack Compose, CameraX, ML Kit FaceMesh), Python FastAPI Media Worker (Pillow, FFmpeg), PostgreSQL 16 (JSONB/PostgREST), and MinIO (S3).',
-        'Manpower Request & Approval System (vg-mpr-next-js): Built multi-tier IFM recruitment approval workflows (approve/deny/return), headcount demand sync, file attachments, printable forms, and SSO SessionToken integration.',
+        'Manpower Request & Approval System (vg-mpr-next-js): Built multi-tier recruitment approval workflows (approve/deny/return), headcount demand sync, file attachments, printable forms, and SSO SessionToken integration.',
       ],
     },
   },
@@ -117,8 +117,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     period: '2026',
     description: {
-      vi: 'Xây dựng hệ thống CRM & quản lý đơn hàng xuất khẩu full-stack với Next.js, TypeScript, Prisma và PostgreSQL: Kanban pipeline kéo-thả, báo giá (Incoterm) & phê duyệt, đơn hàng container, import sản phẩm Excel, dashboard thống kê Recharts, phân quyền RBAC và tour hướng dẫn Driver.js.',
-      en: 'Built a full-stack B2B export CRM & order management system with Next.js, TypeScript, Prisma, and PostgreSQL: drag-and-drop Kanban pipeline, Incoterm quotations & approvals, container order tracking, Excel product import, Recharts analytics dashboard, RBAC, and Driver.js onboarding tour.',
+      vi: 'Xây dựng hệ thống CRM & quản lý đơn hàng xuất khẩu full-stack với Next.js, TypeScript, Prisma và PostgreSQL: Kanban pipeline kéo-thả, báo giá (Incoterm) & phê duyệt, đơn hàng container, dashboard thống kê Recharts và phân quyền RBAC.',
+      en: 'Built a full-stack B2B export CRM & order management system with Next.js, TypeScript, Prisma, and PostgreSQL: drag-and-drop Kanban pipeline, Incoterm quotations & approvals, container order tracking, Recharts analytics dashboard, and RBAC.',
     },
     tech: ['Next.js', 'React', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'Recharts'],
     link: 'https://github.com/duyhai020703/vietexport-crm',
@@ -134,8 +134,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     period: '2026',
     description: {
-      vi: 'Tái kiến trúc chuỗi ứng dụng nội bộ (PAB trạm ảnh, Gate Pass có Offline Sync, VG-CAMERA-fullStack Kotlin/FastAPI/MinIO, vg-mpr-next-js tuyển dụng IFM) từ Vue.js/PHP sang Next.js/ReactJS và migrate CSDL MySQL → PostgreSQL.',
-      en: 'Re-architected internal enterprise apps (PAB photo station, Gate Pass with Offline Sync, VG-CAMERA-fullStack Kotlin/FastAPI/MinIO, vg-mpr-next-js IFM recruitment) from Vue.js/PHP to Next.js/ReactJS and migrated MySQL → PostgreSQL.',
+      vi: 'Tái kiến trúc chuỗi ứng dụng nội bộ (PAB trạm ảnh, Gate Pass có Offline Sync, VG-CAMERA-fullStack Kotlin/FastAPI/MinIO, vg-mpr-next-js tuyển dụng đa cấp) từ Vue.js/PHP sang Next.js/ReactJS và migrate CSDL MySQL → PostgreSQL.',
+      en: 'Re-architected internal enterprise apps (PAB photo station, Gate Pass with Offline Sync, VG-CAMERA-fullStack Kotlin/FastAPI/MinIO, vg-mpr-next-js multi-tier recruitment) from Vue.js/PHP to Next.js/ReactJS and migrated MySQL → PostgreSQL.',
     },
     tech: ['Next.js', 'ReactJS', 'TypeScript', 'PostgreSQL', 'MySQL', 'Docker'],
   },
@@ -246,7 +246,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: { vi: 'Cơ sở dữ liệu & Migration', en: 'Database & Migration' },
-    items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Schema Design', 'SQL Optimization', 'MySQL → PostgreSQL ETL'],
+    items: ['PostgreSQL', 'MySQL', 'SQL Server', 'Schema Design', 'SQL Optimization', 'MySQL → PostgreSQL Migration'],
   },
   {
     title: { vi: 'Desktop, 3D & AI/ML', en: 'Desktop, 3D & AI/ML' },
