@@ -46,8 +46,8 @@ export const PROFILE = {
   cvFile: '/Nguyen-Hai-Duy_CV.pdf',
   cvFileEn: '/Nguyen-Hai-Duy_CV_EN.pdf',
   summary: {
-    vi: 'Full-stack & .NET Developer có kinh nghiệm trong việc hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet). Tập trung vào tính toàn vẹn dữ liệu, tự động hóa quy trình, bảo mật phân quyền và trải nghiệm người dùng.',
-    en: 'Full-stack & .NET Developer with hands-on experience modernizing legacy enterprise systems (Vue.js/PHP → ReactJS/Next.js), migrating databases (MySQL → PostgreSQL), building RESTful APIs (Next.js, ASP.NET Core), developing Desktop/3D applications (.NET WinForms, Unity3D), and delivering Low-code solutions (Google AppSheet). Focused on data integrity, workflow automation, RBAC security, and polished UX.',
+    vi: 'Full-stack & .NET Developer với 2+ năm kinh nghiệm thực chiến phát triển ứng dụng web (ReactJS, Next.js, Node.js, TypeScript), hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Node.js, Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet).',
+    en: 'Full-stack & .NET Developer with 2+ years of hands-on experience building web applications (ReactJS, Next.js, Node.js, TypeScript), modernizing legacy enterprise systems (Vue.js/PHP → ReactJS/Next.js), migrating databases (MySQL → PostgreSQL), building RESTful APIs (Node.js, Next.js, ASP.NET Core), developing Desktop/3D applications (.NET WinForms, Unity3D), and delivering Low-code solutions (Google AppSheet).',
   },
   education: {
     school: {
@@ -88,16 +88,18 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     company: 'Công ty Thương mại Dịch vụ Tư vấn Tiến Phát',
-    role: 'Software Developer (.NET / Unity)',
+    role: 'Full-stack (Node.js / ReactJS) & .NET Developer',
     period: { vi: '9/2024 - 8/2026', en: 'Sep 2024 - Aug 2026' },
-    stack: ['C#', 'VB.NET', '.NET WinForms', 'Unity3D', 'Blender', 'Arduino', 'TerraExplorer API', 'CorelDraw API'],
+    stack: ['ReactJS', 'Node.js', 'TypeScript', 'C#', 'VB.NET', '.NET WinForms', 'Unity3D', 'SQL Server'],
     highlights: {
       vi: [
+        'Hệ thống Quản lý & Báo cáo Nội bộ (Web App): Phát triển các ứng dụng web nội bộ bằng ReactJS, TypeScript và Node.js (Express / RESTful API) phục vụ quản lý thiết bị, theo dõi tiến độ dự án và đồng bộ dữ liệu với hệ thống phần mềm doanh nghiệp.',
         'Phần mềm Điều khiển Hệ thống Điện: Phát triển giao diện WinForms và tầng giao tiếp hai chiều với vi điều khiển Arduino để giám sát, đóng/ngắt thiết bị.',
         'Phần mềm Viết vẽ Văn kiện Tác chiến: Tích hợp TerraExplorer API để render ký hiệu quân sự trên bản đồ số 3D theo kịch bản ẩn/hiện; tích hợp CorelDraw API tự động hóa import/export văn kiện.',
         'Phần mềm Mô phỏng Lái xe: Xây dựng module CarController, Traffic System bằng C# trên Unity3D, dựng mô hình 3D bằng Blender và xử lý tín hiệu phần cứng.',
       ],
       en: [
+        'Internal Management & Reporting Web Apps: Built internal web modules using ReactJS, TypeScript, and Node.js (Express / RESTful API) for equipment management, project tracking, and data synchronization with enterprise software.',
         'Electrical Control Software: Built .NET WinForms UI and bidirectional communication layer with Arduino microcontrollers for real-time device monitoring and switching.',
         'Tactical Document Mapping Software: Integrated TerraExplorer API to render/edit military symbols on 3D digital maps with scenario-based layer visibility; automated drawing import/export via CorelDraw API.',
         'Driving Simulation Software: Developed CarController and Traffic System in C# / Unity3D, modeled 3D vehicle & map assets in Blender, and bridged hardware controller signals.',
@@ -242,7 +244,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: { vi: 'Back-end & API', en: 'Back-end & API' },
-    items: ['Next.js API Routes', 'ASP.NET Core Web API', 'Entity Framework Core', 'Prisma', 'Flask', 'RESTful API', 'JWT / SessionToken / RBAC'],
+    items: ['Node.js (Express)', 'Next.js API Routes', 'ASP.NET Core Web API', 'Entity Framework Core', 'Prisma', 'Flask', 'RESTful API', 'JWT / SessionToken / RBAC'],
   },
   {
     title: { vi: 'Cơ sở dữ liệu & Migration', en: 'Database & Migration' },
