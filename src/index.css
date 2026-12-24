@@ -910,6 +910,42 @@ footer {
   100% { left: 160%; }
 }
 
+/* Three.js 3D Hero Layout */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-3d-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.three-hero-scene {
+  width: 100%;
+  max-width: 360px;
+  height: 320px;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-3d-wrap {
+    min-height: 240px;
+  }
+  .three-hero-scene {
+    max-width: 280px;
+    height: 240px;
+  }
+}
+
 @media (max-width: 720px) {
   .hero-floats {
     display: none;

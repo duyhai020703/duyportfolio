@@ -25,6 +25,7 @@ import {
   type Lang,
   type ProjectCategory,
 } from './data/portfolioData';
+import ThreeScene from './components/ThreeScene';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('vi');
@@ -343,19 +344,21 @@ export default function App() {
             <span className="float-chip mono chip-3">SQL</span>
             <span className="float-chip mono chip-4">API</span>
           </div>
-          <div className="badge mono hero-anim hero-anim-1">
-            <span className="live-dot" aria-hidden="true" />
-            <Terminal size={14} />
-            <span>{t.badge}</span>
-          </div>
-          <h1 className="hero-anim hero-anim-2 gradient-flow">{PROFILE.name}</h1>
-          <p className="hero-role hero-anim hero-anim-3 mono">
-            <span>{typedRole}</span>
-            <span className="typing-cursor" aria-hidden="true">|</span>
-          </p>
-          <p className="hero-summary hero-anim hero-anim-4">{PROFILE.summary[lang]}</p>
+          <div className="hero-grid">
+            <div className="hero-content">
+              <div className="badge mono hero-anim hero-anim-1">
+                <span className="live-dot" aria-hidden="true" />
+                <Terminal size={14} />
+                <span>{t.badge}</span>
+              </div>
+              <h1 className="hero-anim hero-anim-2 gradient-flow">{PROFILE.name}</h1>
+              <p className="hero-role hero-anim hero-anim-3 mono">
+                <span>{typedRole}</span>
+                <span className="typing-cursor" aria-hidden="true">|</span>
+              </p>
+              <p className="hero-summary hero-anim hero-anim-4">{PROFILE.summary[lang]}</p>
 
-          <div className="hero-actions hero-anim hero-anim-5">
+              <div className="hero-actions hero-anim hero-anim-5">
             <a href="#projects" className="btn-primary">
               <FolderGit2 size={16} />
               <span>{t.viewProjects}</span>
@@ -407,6 +410,11 @@ export default function App() {
               <Linkedin size={16} />
               <span>LinkedIn</span>
             </a>
+              </div>
+            </div>
+            <div className="hero-3d-wrap">
+              <ThreeScene theme={theme} />
+            </div>
           </div>
 
           <div className="marquee-wrap hero-anim hero-anim-5" aria-label="Tech stack">
