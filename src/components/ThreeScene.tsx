@@ -22,8 +22,12 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.z = 6.2;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: window.innerWidth >= 768,
+      powerPreference: 'low-power',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
@@ -55,7 +59,7 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     const reactColor = isDark ? 0x61dafb : 0x0288d1;
 
     // Nucleus sphere
-    const nucleusGeo = track(new THREE.SphereGeometry(0.32, 32, 32));
+    const nucleusGeo = track(new THREE.SphereGeometry(0.32, 20, 20));
     const nucleusMat = track(
       new THREE.MeshStandardMaterial({
         color: reactColor,
@@ -80,7 +84,7 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     reactGroup.add(new THREE.Mesh(haloGeo, haloMat));
 
     // 3 Elliptical Electron Orbits + orbiting electrons
-    const orbitGeo = track(new THREE.TorusGeometry(1.55, 0.042, 16, 100));
+    const orbitGeo = track(new THREE.TorusGeometry(1.55, 0.042, 12, 64));
     const orbitMat = track(
       new THREE.MeshStandardMaterial({
         color: reactColor,
@@ -199,7 +203,7 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     // =========================================
     // 4. Ambient 3D Particle Dust
     // =========================================
-    const particleCount = 90;
+    const particleCount = 48;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       const r = 2.1 + Math.random() * 1.4;
@@ -238,10 +242,21 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     };
     window.addEventListener('resize', onResize);
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    observer.observe(container);
+
     let rafId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
+      rafId = window.requestAnimationFrame(animate);
+      if (document.hidden || !isVisible) return;
       const elapsed = clock.getElapsedTime();
       if (!reducedMotion) {
         // React logo gentle spin + pulsing nucleus
@@ -275,11 +290,11 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
       }
 
       renderer.render(scene, camera);
-      rafId = window.requestAnimationFrame(animate);
     };
     animate();
 
     return () => {
+      observer.disconnect();
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('resize', onResize);

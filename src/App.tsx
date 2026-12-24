@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   ChevronDown,
@@ -24,7 +24,7 @@ import {
   type Lang,
   type ProjectCategory,
 } from './data/portfolioData';
-import ThreeScene from './components/ThreeScene';
+const ThreeScene = lazy(() => import('./components/ThreeScene'));
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('vi');
@@ -139,21 +139,24 @@ export default function App() {
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    const isMobile = window.innerWidth < 768;
+    if (reducedMotion || isMobile) return;
 
     let rafId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: -9999, y: -9999 };
 
-    const count = Math.min(58, Math.floor((width * height) / 22000));
+    const count = Math.min(28, Math.floor((width * height) / 48000));
     const particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.48,
-      vy: (Math.random() - 0.5) * 0.48,
-      r: Math.random() * 1.8 + 1,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.6 + 0.9,
     }));
+    const linkDistSq = 120 * 120;
+    const mouseDistSq = 145 * 145;
 
     const onResize = () => {
       width = canvas.width = window.innerWidth;
@@ -173,9 +176,13 @@ export default function App() {
     window.addEventListener('mouseleave', onLeave);
 
     const draw = () => {
+      if (document.hidden) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const dotColor = isDark ? 'rgba(56, 189, 248, 0.55)' : 'rgba(2, 136, 209, 0.45)';
+      const dotColor = isDark ? 'rgba(56, 189, 248, 0.5)' : 'rgba(2, 136, 209, 0.4)';
       const lineRgb = isDark ? '56, 189, 248' : '2, 136, 209';
 
       for (let i = 0; i < particles.length; i++) {
@@ -192,23 +199,27 @@ export default function App() {
 
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
-          const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 130) {
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < linkDistSq) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 130) * 0.22})`;
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - distSq / linkDistSq) * 0.22})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
 
-        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (mDist < 160) {
+        const mx = p.x - mouse.x;
+        const my = p.y - mouse.y;
+        const mDistSq = mx * mx + my * my;
+        if (mDistSq < mouseDistSq) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mDist / 160) * 0.35})`;
+          ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mDistSq / mouseDistSq) * 0.32})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -440,7 +451,9 @@ export default function App() {
               </div>
             </div>
             <div className="hero-3d-wrap">
-              <ThreeScene theme={theme} />
+              <Suspense fallback={<div className="three-hero-scene" aria-hidden="true" />}>
+                <ThreeScene theme={theme} />
+              </Suspense>
             </div>
           </div>
 

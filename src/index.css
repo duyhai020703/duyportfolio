@@ -611,9 +611,10 @@ footer {
 .orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(80px);
-  opacity: 0.22;
+  filter: blur(48px);
+  opacity: 0.2;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 [data-theme='light'] .orb {
