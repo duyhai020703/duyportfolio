@@ -16,91 +16,221 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     const isDark = theme === 'dark';
 
     const scene = new THREE.Scene();
-    const width = container.clientWidth || 320;
+    const width = container.clientWidth || 360;
     const height = container.clientHeight || 320;
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 5.2;
+    camera.position.z = 6.2;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
-    const group = new THREE.Group();
-    scene.add(group);
+    const disposables: Array<{ dispose: () => void }> = [];
+    const track = <T extends { dispose: () => void }>(item: T): T => {
+      disposables.push(item);
+      return item;
+    };
 
-    // Outer wireframe icosahedron
-    const outerGeo = new THREE.IcosahedronGeometry(1.55, 1);
-    const outerMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x38bdf8 : 0x0288d1,
-      wireframe: true,
-      transparent: true,
-      opacity: isDark ? 0.52 : 0.45,
+    const masterGroup = new THREE.Group();
+    scene.add(masterGroup);
+
+    // Subtle lights for 3D depth on nucleus & tech models
+    const ambientLight = new THREE.AmbientLight(0xffffff, isDark ? 0.75 : 0.9);
+    scene.add(ambientLight);
+    const pointLight = new THREE.PointLight(isDark ? 0x61dafb : 0x0288d1, 2.2, 20);
+    pointLight.position.set(3, 3, 4);
+    scene.add(pointLight);
+    const rimLight = new THREE.PointLight(isDark ? 0x818cf8 : 0x4f46e5, 1.4, 20);
+    rimLight.position.set(-4, -2, 3);
+    scene.add(rimLight);
+
+    // =========================================
+    // 1. Central 3D ReactJS Logo
+    // =========================================
+    const reactGroup = new THREE.Group();
+    masterGroup.add(reactGroup);
+
+    const reactColor = isDark ? 0x61dafb : 0x0288d1;
+
+    // Nucleus sphere
+    const nucleusGeo = track(new THREE.SphereGeometry(0.32, 32, 32));
+    const nucleusMat = track(
+      new THREE.MeshStandardMaterial({
+        color: reactColor,
+        emissive: reactColor,
+        emissiveIntensity: isDark ? 0.6 : 0.25,
+        roughness: 0.25,
+        metalness: 0.3,
+      })
+    );
+    const nucleus = new THREE.Mesh(nucleusGeo, nucleusMat);
+    reactGroup.add(nucleus);
+
+    // Soft halo around nucleus
+    const haloGeo = track(new THREE.SphereGeometry(0.46, 24, 24));
+    const haloMat = track(
+      new THREE.MeshBasicMaterial({
+        color: reactColor,
+        transparent: true,
+        opacity: isDark ? 0.16 : 0.12,
+      })
+    );
+    reactGroup.add(new THREE.Mesh(haloGeo, haloMat));
+
+    // 3 Elliptical Electron Orbits + orbiting electrons
+    const orbitGeo = track(new THREE.TorusGeometry(1.55, 0.042, 16, 100));
+    const orbitMat = track(
+      new THREE.MeshStandardMaterial({
+        color: reactColor,
+        emissive: reactColor,
+        emissiveIntensity: isDark ? 0.35 : 0.15,
+        roughness: 0.3,
+        metalness: 0.4,
+      })
+    );
+
+    const electronGeo = track(new THREE.SphereGeometry(0.09, 16, 16));
+    const electronMat = track(
+      new THREE.MeshBasicMaterial({
+        color: isDark ? 0xbae6fd : 0x0369a1,
+      })
+    );
+
+    const electronPivots: Array<{ mesh: THREE.Mesh; speed: number; offset: number }> = [];
+    const orbitAngles = [0, Math.PI / 3, -Math.PI / 3];
+
+    orbitAngles.forEach((angle, idx) => {
+      const orbitWrapper = new THREE.Group();
+      orbitWrapper.rotation.z = angle;
+
+      const ellipse = new THREE.Group();
+      ellipse.scale.set(1, 0.4, 1);
+
+      const ring = new THREE.Mesh(orbitGeo, orbitMat);
+      ellipse.add(ring);
+
+      const electron = new THREE.Mesh(electronGeo, electronMat);
+      ellipse.add(electron);
+      electronPivots.push({
+        mesh: electron,
+        speed: 1.5 + idx * 0.28,
+        offset: idx * ((Math.PI * 2) / 3),
+      });
+
+      orbitWrapper.add(ellipse);
+      reactGroup.add(orbitWrapper);
     });
-    const outerMesh = new THREE.Mesh(outerGeo, outerMat);
-    group.add(outerMesh);
 
-    // Inner glowing core
-    const innerGeo = new THREE.OctahedronGeometry(0.78, 0);
-    const innerMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x818cf8 : 0x4f46e5,
-      wireframe: true,
-      transparent: true,
-      opacity: isDark ? 0.85 : 0.72,
+    // =========================================
+    // 2. Orbiting 3D Database Model (PostgreSQL / SQL)
+    // =========================================
+    const dbGroup = new THREE.Group();
+    const dbColor = isDark ? 0x818cf8 : 0x4f46e5;
+    const diskGeo = track(new THREE.CylinderGeometry(0.38, 0.38, 0.14, 28));
+    const diskMat = track(
+      new THREE.MeshStandardMaterial({
+        color: dbColor,
+        emissive: dbColor,
+        emissiveIntensity: isDark ? 0.25 : 0.1,
+        transparent: true,
+        opacity: 0.9,
+        roughness: 0.35,
+        metalness: 0.45,
+      })
+    );
+    const diskEdgeMat = track(
+      new THREE.MeshBasicMaterial({
+        color: isDark ? 0xc7d2fe : 0x3730a3,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.35,
+      })
+    );
+
+    [-0.22, 0, 0.22].forEach((y) => {
+      const disk = new THREE.Mesh(diskGeo, diskMat);
+      disk.position.y = y;
+      dbGroup.add(disk);
+      const wire = new THREE.Mesh(diskGeo, diskEdgeMat);
+      wire.position.y = y;
+      wire.scale.setScalar(1.01);
+      dbGroup.add(wire);
     });
-    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-    group.add(innerMesh);
+    dbGroup.position.set(2.05, 1.05, 0.3);
+    masterGroup.add(dbGroup);
 
-    // Orbiting rings
-    const ringGeo = new THREE.TorusGeometry(2.05, 0.015, 12, 90);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x14b8a6 : 0x0d9488,
-      transparent: true,
-      opacity: isDark ? 0.55 : 0.42,
-    });
-    const ring1 = new THREE.Mesh(ringGeo, ringMat);
-    ring1.rotation.x = Math.PI / 2.4;
-    ring1.rotation.y = Math.PI / 8;
-    group.add(ring1);
+    // =========================================
+    // 3. Orbiting 3D Container / Node Cube (Docker / Backend)
+    // =========================================
+    const cubeGroup = new THREE.Group();
+    const cubeColor = isDark ? 0x2dd4bf : 0x0d9488;
 
-    const ring2 = new THREE.Mesh(ringGeo, ringMat);
-    ring2.rotation.x = -Math.PI / 3;
-    ring2.rotation.y = -Math.PI / 5;
-    ring2.scale.setScalar(0.86);
-    group.add(ring2);
+    const outerBoxGeo = track(new THREE.BoxGeometry(0.68, 0.68, 0.68));
+    const outerBoxMat = track(
+      new THREE.MeshBasicMaterial({
+        color: cubeColor,
+        wireframe: true,
+        transparent: true,
+        opacity: isDark ? 0.85 : 0.75,
+      })
+    );
+    cubeGroup.add(new THREE.Mesh(outerBoxGeo, outerBoxMat));
 
-    // Orbiting particle cloud
-    const particleCount = 120;
+    const innerBoxGeo = track(new THREE.BoxGeometry(0.36, 0.36, 0.36));
+    const innerBoxMat = track(
+      new THREE.MeshStandardMaterial({
+        color: cubeColor,
+        emissive: cubeColor,
+        emissiveIntensity: isDark ? 0.35 : 0.15,
+        roughness: 0.3,
+        metalness: 0.5,
+        transparent: true,
+        opacity: 0.85,
+      })
+    );
+    const innerBox = new THREE.Mesh(innerBoxGeo, innerBoxMat);
+    cubeGroup.add(innerBox);
+
+    cubeGroup.position.set(-2.05, -0.95, 0.4);
+    masterGroup.add(cubeGroup);
+
+    // =========================================
+    // 4. Ambient 3D Particle Dust
+    // =========================================
+    const particleCount = 90;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      const r = 1.8 + Math.random() * 1.1;
+      const r = 2.1 + Math.random() * 1.4;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = r * Math.cos(phi);
     }
-    const particleGeo = new THREE.BufferGeometry();
+    const particleGeo = track(new THREE.BufferGeometry());
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: isDark ? 0x7dd3fc : 0x0284c7,
-      size: 0.045,
-      transparent: true,
-      opacity: isDark ? 0.85 : 0.65,
-    });
+    const particleMat = track(
+      new THREE.PointsMaterial({
+        color: isDark ? 0x7dd3fc : 0x0284c7,
+        size: 0.04,
+        transparent: true,
+        opacity: isDark ? 0.75 : 0.55,
+      })
+    );
     const particles = new THREE.Points(particleGeo, particleMat);
-    group.add(particles);
+    masterGroup.add(particles);
 
     const target = { x: 0, y: 0 };
     const onMouseMove = (e: MouseEvent) => {
-      target.x = ((e.clientX / window.innerWidth) * 2 - 1) * 0.45;
-      target.y = ((e.clientY / window.innerHeight) * 2 - 1) * 0.45;
+      target.x = ((e.clientX / window.innerWidth) * 2 - 1) * 0.4;
+      target.y = ((e.clientY / window.innerHeight) * 2 - 1) * 0.35;
     };
     window.addEventListener('mousemove', onMouseMove, { passive: true });
 
     const onResize = () => {
-      const w = container.clientWidth || 320;
+      const w = container.clientWidth || 360;
       const h = container.clientHeight || 320;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -114,21 +244,36 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
     const animate = () => {
       const elapsed = clock.getElapsedTime();
       if (!reducedMotion) {
-        outerMesh.rotation.y = elapsed * 0.28;
-        outerMesh.rotation.x = elapsed * 0.16;
+        // React logo gentle spin + pulsing nucleus
+        reactGroup.rotation.y = elapsed * 0.45;
+        reactGroup.rotation.x = Math.sin(elapsed * 0.4) * 0.2;
+        const pulse = 1 + Math.sin(elapsed * 2.5) * 0.07;
+        nucleus.scale.setScalar(pulse);
 
-        innerMesh.rotation.y = -elapsed * 0.52;
-        innerMesh.rotation.z = elapsed * 0.34;
+        // Orbiting electrons along each ellipse
+        electronPivots.forEach(({ mesh, speed, offset }) => {
+          const a = elapsed * speed + offset;
+          mesh.position.set(Math.cos(a) * 1.55, Math.sin(a) * 1.55, 0);
+        });
 
-        ring1.rotation.z = elapsed * 0.22;
-        ring2.rotation.z = -elapsed * 0.18;
+        // Database stack floating & rotating
+        dbGroup.rotation.y = -elapsed * 0.7;
+        dbGroup.position.y = 1.05 + Math.sin(elapsed * 1.4) * 0.22;
 
-        particles.rotation.y = elapsed * 0.12;
-        particles.rotation.x = Math.sin(elapsed * 0.3) * 0.15;
+        // Container cube floating & spinning
+        cubeGroup.rotation.x = elapsed * 0.6;
+        cubeGroup.rotation.y = elapsed * 0.85;
+        innerBox.rotation.y = -elapsed * 1.2;
+        cubeGroup.position.y = -0.95 + Math.cos(elapsed * 1.3) * 0.22;
 
-        group.rotation.y += (target.x - group.rotation.y) * 0.05;
-        group.rotation.x += (target.y - group.rotation.x) * 0.05;
+        // Particle dust drift
+        particles.rotation.y = elapsed * 0.08;
+
+        // Smooth mouse parallax
+        masterGroup.rotation.y += (target.x - masterGroup.rotation.y) * 0.05;
+        masterGroup.rotation.x += (target.y - masterGroup.rotation.x) * 0.05;
       }
+
       renderer.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);
     };
@@ -138,14 +283,7 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('resize', onResize);
-      outerGeo.dispose();
-      outerMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
-      particleGeo.dispose();
-      particleMat.dispose();
+      disposables.forEach((d) => d.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -155,4 +293,3 @@ export default function ThreeScene({ theme }: ThreeSceneProps) {
 
   return <div ref={containerRef} className="three-hero-scene" aria-hidden="true" />;
 }
-
