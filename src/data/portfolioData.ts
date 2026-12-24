@@ -46,8 +46,8 @@ export const PROFILE = {
   cvFile: '/Nguyen-Hai-Duy_CV.pdf',
   cvFileEn: '/Nguyen-Hai-Duy_CV_EN.pdf',
   summary: {
-    vi: 'Full-stack & .NET Developer với 2+ năm kinh nghiệm thực chiến phát triển ứng dụng web (ReactJS, Next.js, Node.js, TypeScript), hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Node.js, Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet).',
-    en: 'Full-stack & .NET Developer with 2+ years of hands-on experience building web applications (ReactJS, Next.js, Node.js, TypeScript), modernizing legacy enterprise systems (Vue.js/PHP → ReactJS/Next.js), migrating databases (MySQL → PostgreSQL), building RESTful APIs (Node.js, Next.js, ASP.NET Core), developing Desktop/3D applications (.NET WinForms, Unity3D), and delivering Low-code solutions (Google AppSheet).',
+    vi: 'Full-stack & .NET Developer với 4+ năm kinh nghiệm thực chiến phát triển ứng dụng web (ReactJS, Next.js, Node.js, TypeScript), hiện đại hóa hệ thống legacy (Vue.js/PHP → ReactJS/Next.js), chuyển đổi cơ sở dữ liệu (MySQL → PostgreSQL), xây dựng RESTful APIs (Node.js, Next.js, ASP.NET Core), phát triển ứng dụng Desktop/3D (.NET WinForms, Unity3D) và giải pháp Low-code (Google AppSheet).',
+    en: 'Full-stack & .NET Developer with 4+ years of hands-on experience building web applications (ReactJS, Next.js, Node.js, TypeScript), modernizing legacy enterprise systems (Vue.js/PHP → ReactJS/Next.js), migrating databases (MySQL → PostgreSQL), building RESTful APIs (Node.js, Next.js, ASP.NET Core), developing Desktop/3D applications (.NET WinForms, Unity3D), and delivering Low-code solutions (Google AppSheet).',
   },
   education: {
     school: {
@@ -66,7 +66,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     company: 'Công Ty TNHH Can Sports Việt Nam',
     role: 'Full-stack Developer',
-    period: { vi: '9/2026 - Hiện tại', en: 'Sep 2026 - Present' },
+    period: { vi: '2025 - Hiện tại', en: '2025 - Present' },
     isCurrent: true,
     stack: ['ReactJS', 'Next.js', 'TypeScript', 'PostgreSQL', 'MySQL', 'Docker', 'Git'],
     highlights: {
@@ -89,7 +89,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     company: 'Công ty Thương mại Dịch vụ Tư vấn Tiến Phát',
     role: 'Full-stack (Node.js / ReactJS) & .NET Developer',
-    period: { vi: '9/2024 - 8/2026', en: 'Sep 2024 - Aug 2026' },
+    period: { vi: '2022 - 2024', en: '2022 - 2024' },
     stack: ['ReactJS', 'Node.js', 'TypeScript', 'C#', 'VB.NET', '.NET WinForms', 'Unity3D', 'SQL Server'],
     highlights: {
       vi: [
@@ -109,6 +109,21 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'treasury-workflow-engine',
+    category: 'web',
+    categoryLabel: { vi: 'Java / Full-stack', en: 'Java / Full-stack' },
+    title: {
+      vi: 'Corporate Treasury & Payment Workflow Engine',
+      en: 'Corporate Treasury & Payment Workflow Engine',
+    },
+    period: '2026',
+    description: {
+      vi: 'Hệ thống xử lý thanh toán & phê duyệt nguồn vốn doanh nghiệp với Java 21, Spring Boot 3, RESTful API (Idempotency-Key), GraphQL, STOMP WebSockets, Rule Engine (AUTO/MANAGER/CFO), RabbitMQ + Dead Letter Queue, PostgreSQL + MongoDB, kèm Dashboard UI và Checkstyle/JUnit 5/JaCoCo.',
+      en: 'Full-stack corporate treasury & payment approval platform built with Java 21, Spring Boot 3, RESTful API (Idempotency-Key), GraphQL, STOMP WebSockets, Rule Engine (AUTO/MANAGER/CFO), RabbitMQ + DLQ, PostgreSQL + MongoDB, built-in Dashboard UI, and Checkstyle/JUnit 5/JaCoCo.',
+    },
+    tech: ['Java 21', 'Spring Boot 3', 'GraphQL', 'WebSockets', 'RabbitMQ', 'PostgreSQL', 'MongoDB', 'Docker'],
+  },
   {
     id: 'vietexport-crm',
     category: 'web',
@@ -224,7 +239,7 @@ export const PROJECTS: ProjectItem[] = [
       vi: 'Hệ thống Mô phỏng 3D & Bản đồ Tác chiến',
       en: '3D Driving Simulation & Tactical Mapping Apps',
     },
-    period: '2024 - 2026',
+    period: '2022 - 2024',
     description: {
       vi: 'Chuỗi phần mềm chuyên dụng: mô phỏng lái xe Unity3D + Blender kết nối phần cứng, điều khiển hệ thống điện Arduino và vẽ ký hiệu bản đồ 3D qua TerraExplorer & CorelDraw API.',
       en: 'Specialized desktop & 3D software suite: Unity3D + Blender driving simulator with hardware I/O, Arduino power control, and 3D tactical mapping via TerraExplorer & CorelDraw APIs.',
@@ -236,7 +251,7 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: { vi: 'Ngôn ngữ lập trình', en: 'Programming Languages' },
-    items: ['TypeScript', 'JavaScript', 'C#', 'Python', 'VB.NET', 'PHP', 'SQL'],
+    items: ['TypeScript', 'JavaScript', 'Java', 'C#', 'Python', 'VB.NET', 'PHP', 'SQL'],
   },
   {
     title: { vi: 'Front-end & UI', en: 'Front-end & UI' },
@@ -244,7 +259,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: { vi: 'Back-end & API', en: 'Back-end & API' },
-    items: ['Node.js (Express)', 'Next.js API Routes', 'ASP.NET Core Web API', 'Entity Framework Core', 'Prisma', 'Flask', 'RESTful API', 'JWT / SessionToken / RBAC'],
+    items: ['Node.js (Express)', 'Next.js API Routes', 'Java Spring Boot', 'ASP.NET Core Web API', 'GraphQL', 'WebSockets', 'RabbitMQ', 'Prisma', 'RESTful API', 'JWT / RBAC'],
   },
   {
     title: { vi: 'Cơ sở dữ liệu & Migration', en: 'Database & Migration' },
