@@ -992,6 +992,59 @@ footer {
   100% { left: 160%; }
 }
 
+/* =========================
+   Dark / Light Mode Reveal
+   ========================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.theme-toggle-btn {
+  overflow: hidden;
+}
+
+.theme-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: themeIconPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes themeIconPop {
+  0% {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Smooth fallback transition when View Transitions API is unavailable */
+body,
+.card,
+.nav-inner,
+.tag,
+.icon-btn,
+.btn-secondary,
+.filter-tab,
+.period-pill {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Three.js 3D Hero Layout */
 .hero-grid {
   display: grid;
