@@ -15,7 +15,6 @@ import {
   Moon,
   Phone,
   Sun,
-  Terminal,
 } from 'lucide-react';
 import {
   EXPERIENCES,
@@ -44,18 +43,7 @@ export default function App() {
 
   // 1. Typing effect for hero role
   useEffect(() => {
-    const roles =
-      lang === 'vi'
-        ? [
-            'Full-stack & .NET Developer',
-            'React • Next.js • Node.js',
-            'Legacy Modernization & DB Migration',
-          ]
-        : [
-            'Full-stack & .NET Developer',
-            'React • Next.js • Node.js',
-            'Legacy Modernization & DB Migration',
-          ];
+    const roles = ['Full-stack & .NET Developer'];
     let roleIdx = 0;
     let charIdx = 0;
     let isDeleting = false;
@@ -346,13 +334,8 @@ export default function App() {
           </div>
           <div className="hero-grid">
             <div className="hero-content">
-              <div className="badge mono hero-anim hero-anim-1">
-                <span className="live-dot" aria-hidden="true" />
-                <Terminal size={14} />
-                <span>{t.badge}</span>
-              </div>
-              <h1 className="hero-anim hero-anim-2 gradient-flow">{PROFILE.name}</h1>
-              <p className="hero-role hero-anim hero-anim-3 mono">
+              <h1 className="hero-anim hero-anim-1 gradient-flow">{PROFILE.name}</h1>
+              <p className="hero-role hero-anim hero-anim-2 mono">
                 <span>{typedRole}</span>
                 <span className="typing-cursor" aria-hidden="true">|</span>
               </p>
