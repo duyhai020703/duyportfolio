@@ -32,11 +32,167 @@ export default function App() {
   const [category, setCategory] = useState<ProjectCategory>('all');
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [typedRole, setTypedRole] = useState('');
   const cvDropdownRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // 1. Typing effect for hero role
+  useEffect(() => {
+    const roles =
+      lang === 'vi'
+        ? [
+            'Full-stack & .NET Developer',
+            'React • Next.js • Node.js',
+            'Legacy Modernization & DB Migration',
+          ]
+        : [
+            'Full-stack & .NET Developer',
+            'React • Next.js • Node.js',
+            'Legacy Modernization & DB Migration',
+          ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    let timer: number;
+
+    const tick = () => {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        charIdx += 1;
+        setTypedRole(current.slice(0, charIdx));
+        if (charIdx === current.length) {
+          isDeleting = true;
+          timer = window.setTimeout(tick, 1800);
+          return;
+        }
+        timer = window.setTimeout(tick, 55);
+      } else {
+        charIdx -= 1;
+        setTypedRole(current.slice(0, charIdx));
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          timer = window.setTimeout(tick, 320);
+          return;
+        }
+        timer = window.setTimeout(tick, 32);
+      }
+    };
+
+    timer = window.setTimeout(tick, 200);
+    return () => window.clearTimeout(timer);
+  }, [lang]);
+
+  // 2. Interactive mouse spotlight glow
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (spotlightRef.current) {
+        spotlightRef.current.style.setProperty('--mx', `${e.clientX}px`);
+        spotlightRef.current.style.setProperty('--my', `${e.clientY}px`);
+      }
+    };
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  // 3. Interactive particle constellation background
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    let rafId = 0;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const mouse = { x: -9999, y: -9999 };
+
+    const count = Math.min(58, Math.floor((width * height) / 22000));
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.48,
+      vy: (Math.random() - 0.5) * 0.48,
+      r: Math.random() * 1.8 + 1,
+    }));
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    const onMove = (e: MouseEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
+    const onLeave = () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    };
+
+    window.addEventListener('resize', onResize);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mouseleave', onLeave);
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const dotColor = isDark ? 'rgba(56, 189, 248, 0.55)' : 'rgba(2, 136, 209, 0.45)';
+      const lineRgb = isDark ? '56, 189, 248' : '2, 136, 209';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 130) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (mDist < 160) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mDist / 160) * 0.35})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+      rafId = window.requestAnimationFrame(draw);
+    };
+    draw();
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -135,6 +291,8 @@ export default function App() {
         <span className="orb orb-2" />
         <span className="orb orb-3" />
       </div>
+      <canvas ref={canvasRef} className="particle-canvas" aria-hidden="true" />
+      <div ref={spotlightRef} className="mouse-spotlight" aria-hidden="true" />
 
       <header className="navbar">
         <div
@@ -179,13 +337,22 @@ export default function App() {
 
       <main className="container">
         <section className="hero">
+          <div className="hero-floats" aria-hidden="true">
+            <span className="float-chip mono chip-1">&lt;/&gt;</span>
+            <span className="float-chip mono chip-2">{'{ }'}</span>
+            <span className="float-chip mono chip-3">SQL</span>
+            <span className="float-chip mono chip-4">API</span>
+          </div>
           <div className="badge mono hero-anim hero-anim-1">
             <span className="live-dot" aria-hidden="true" />
             <Terminal size={14} />
             <span>{t.badge}</span>
           </div>
-          <h1 className="hero-anim hero-anim-2">{PROFILE.name}</h1>
-          <p className="hero-role hero-anim hero-anim-3">{PROFILE.role}</p>
+          <h1 className="hero-anim hero-anim-2 gradient-flow">{PROFILE.name}</h1>
+          <p className="hero-role hero-anim hero-anim-3 mono">
+            <span>{typedRole}</span>
+            <span className="typing-cursor" aria-hidden="true">|</span>
+          </p>
           <p className="hero-summary hero-anim hero-anim-4">{PROFILE.summary[lang]}</p>
 
           <div className="hero-actions hero-anim hero-anim-5">

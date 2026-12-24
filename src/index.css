@@ -736,7 +736,10 @@ footer {
   .brand-dot,
   .marquee-track,
   .hero-anim,
-  .filter-fade .project-card {
+  .filter-fade .project-card,
+  .float-chip,
+  .gradient-flow,
+  .typing-cursor {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -746,9 +749,171 @@ footer {
     transform: none !important;
     transition: none !important;
   }
+  .particle-canvas,
+  .mouse-spotlight {
+    display: none;
+  }
+}
+
+/* =========================
+   Extra 5 High-Impact Effects
+   ========================= */
+
+/* 1. Particle Constellation Canvas */
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 2. Mouse Spotlight Glow */
+.mouse-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(56, 189, 248, 0.11),
+    transparent 65%
+  );
+}
+
+[data-theme='light'] .mouse-spotlight {
+  background: radial-gradient(
+    380px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(2, 136, 209, 0.08),
+    transparent 65%
+  );
+}
+
+/* 3. Typing Cursor */
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  color: var(--accent);
+  animation: blinkCursor 0.8s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 4. Animated Gradient Flow Name */
+.gradient-flow {
+  background: linear-gradient(
+    120deg,
+    var(--text) 10%,
+    var(--accent) 45%,
+    #818cf8 70%,
+    var(--text) 95%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards,
+    gradientShift 6s linear infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% center; }
+  100% { background-position: 240% center; }
+}
+
+/* 5. Floating Code Chips & Primary Button Shimmer */
+.hero {
+  position: relative;
+}
+
+.hero-floats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.float-chip {
+  position: absolute;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+  color: var(--accent);
+  opacity: 0.55;
+  backdrop-filter: blur(4px);
+}
+
+.chip-1 {
+  top: 46px;
+  right: 8%;
+  animation: floatChipA 7s ease-in-out infinite;
+}
+
+.chip-2 {
+  top: 138px;
+  right: 2%;
+  animation: floatChipB 8.5s ease-in-out infinite;
+}
+
+.chip-3 {
+  top: 198px;
+  right: 16%;
+  animation: floatChipA 9s ease-in-out infinite reverse;
+}
+
+.chip-4 {
+  top: 78px;
+  right: 22%;
+  animation: floatChipB 7.5s ease-in-out infinite reverse;
+}
+
+@keyframes floatChipA {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes floatChipB {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(-6deg); }
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: btnShimmer 3.6s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
 }
 
 @media (max-width: 720px) {
+  .hero-floats {
+    display: none;
+  }
   .nav-links {
     display: none;
   }
