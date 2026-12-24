@@ -43,7 +43,7 @@ export default function App() {
 
   // 1. Typing effect for hero role
   useEffect(() => {
-    const roles = ['Full-stack & .NET Developer'];
+    const roles = ['Full-stack (ReactJS / Node.js) & .NET Developer'];
     let roleIdx = 0;
     let charIdx = 0;
     let isDeleting = false;

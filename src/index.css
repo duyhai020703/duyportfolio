@@ -1029,14 +1029,110 @@ footer {
 }
 
 @media (max-width: 720px) {
-  .hero-floats {
-    display: none;
+  .navbar {
+    top: 8px;
+    padding: 0 10px;
+  }
+  .nav-inner {
+    height: 54px;
+    padding: 0 12px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 0.92rem;
+    padding: 5px 9px;
+    gap: 7px;
   }
   .nav-links {
     display: none;
   }
+  .icon-btn {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+    border-radius: 9px;
+  }
+  .container {
+    padding: 0 14px;
+  }
   .hero {
-    padding: 40px 0 32px;
+    padding: 28px 0 24px;
+  }
+  .hero-floats {
+    display: none;
+  }
+  .hero h1 {
+    font-size: clamp(1.75rem, 8vw, 2.3rem);
+  }
+  .hero-role {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    min-height: 2.9em;
+  }
+  .hero-summary {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+  .hero-actions {
+    gap: 9px;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+  }
+  .cv-dropdown {
+    flex: 1 1 calc(50% - 6px);
+  }
+  .cv-dropdown .btn-secondary {
+    width: 100%;
+  }
+  .cv-menu {
+    left: 0;
+    right: 0;
+    min-width: unset;
+  }
+  .hero-3d-wrap {
+    min-height: 200px;
+  }
+  .three-hero-scene {
+    max-width: 240px;
+    height: 200px;
+  }
+  .marquee-wrap {
+    margin-top: 22px;
+    padding: 10px 0;
+  }
+  .section {
+    padding: 30px 0;
+  }
+  .section-title {
+    font-size: 1.25rem;
+  }
+  .card {
+    padding: 16px 16px;
+    border-radius: 12px;
+  }
+  .projects-grid,
+  .skills-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .filter-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: 6px 12px;
   }
 }
 
