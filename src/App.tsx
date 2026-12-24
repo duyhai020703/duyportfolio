@@ -31,11 +31,40 @@ export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [category, setCategory] = useState<ProjectCategory>('all');
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const cvDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal');
+    if (!elements.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [category]);
 
   useEffect(() => {
     if (!cvMenuOpen) return;
@@ -84,9 +113,35 @@ export default function App() {
     ],
   };
 
+  const marqueeSkills = [
+    'ReactJS',
+    'Next.js',
+    'TypeScript',
+    'Node.js',
+    'Java Spring Boot',
+    'ASP.NET Core',
+    'PostgreSQL',
+    'MySQL',
+    'Docker',
+    'Unity3D',
+    'GraphQL',
+    'RabbitMQ',
+  ];
+
   return (
     <>
+      <div className="ambient-bg" aria-hidden="true">
+        <span className="orb orb-1" />
+        <span className="orb orb-2" />
+        <span className="orb orb-3" />
+      </div>
+
       <header className="navbar">
+        <div
+          className="scroll-progress"
+          style={{ width: `${scrollProgress}%` }}
+          aria-hidden="true"
+        />
         <div className="container nav-inner">
           <a href="#" className="brand">
             <span className="brand-dot" />
@@ -124,15 +179,16 @@ export default function App() {
 
       <main className="container">
         <section className="hero">
-          <div className="badge mono">
+          <div className="badge mono hero-anim hero-anim-1">
+            <span className="live-dot" aria-hidden="true" />
             <Terminal size={14} />
             <span>{t.badge}</span>
           </div>
-          <h1>{PROFILE.name}</h1>
-          <p className="hero-role">{PROFILE.role}</p>
-          <p className="hero-summary">{PROFILE.summary[lang]}</p>
+          <h1 className="hero-anim hero-anim-2">{PROFILE.name}</h1>
+          <p className="hero-role hero-anim hero-anim-3">{PROFILE.role}</p>
+          <p className="hero-summary hero-anim hero-anim-4">{PROFILE.summary[lang]}</p>
 
-          <div className="hero-actions">
+          <div className="hero-actions hero-anim hero-anim-5">
             <a href="#projects" className="btn-primary">
               <FolderGit2 size={16} />
               <span>{t.viewProjects}</span>
@@ -185,9 +241,19 @@ export default function App() {
               <span>LinkedIn</span>
             </a>
           </div>
+
+          <div className="marquee-wrap hero-anim hero-anim-5" aria-label="Tech stack">
+            <div className="marquee-track">
+              {[...marqueeSkills, ...marqueeSkills].map((item, idx) => (
+                <span key={`${item}-${idx}`} className="marquee-item mono">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section id="experience" className="section">
+        <section id="experience" className="section reveal">
           <div className="section-header">
             <h2 className="section-title">
               <Briefcase size={22} />
@@ -226,7 +292,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="projects" className="section">
+        <section id="projects" className="section reveal">
           <div className="section-header">
             <h2 className="section-title">
               <FolderGit2 size={22} />
@@ -247,9 +313,13 @@ export default function App() {
             </div>
           </div>
 
-          <div className="projects-grid">
-            {filteredProjects.map((proj) => (
-              <article key={proj.id} className="card project-card">
+          <div key={category} className="projects-grid filter-fade">
+            {filteredProjects.map((proj, idx) => (
+              <article
+                key={proj.id}
+                className="card project-card"
+                style={{ animationDelay: `${idx * 60}ms` }}
+              >
                 <div>
                   <div className="project-sub mono">
                     {proj.categoryLabel[lang]} · {proj.period}
@@ -283,7 +353,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="skills" className="section">
+        <section id="skills" className="section reveal">
           <div className="section-header">
             <h2 className="section-title">
               <Code2 size={22} />
@@ -307,7 +377,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact" className="section">
+        <section id="contact" className="section reveal">
           <div className="two-col">
             <div className="card">
               <h2 className="section-title" style={{ marginBottom: 16 }}>
